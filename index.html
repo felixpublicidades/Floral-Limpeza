@@ -119,11 +119,10 @@ h2.sec{margin:34px 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.24em;
 .ask,.agenda{margin-top:14px;padding:16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(224,85,138,.08)}
 .ask h2,.agenda h2{margin:0 0 4px;font-size:17px;font-weight:700;text-transform:uppercase;color:var(--deep)}
 .ask form{display:grid;grid-template-columns:1fr auto;gap:8px}
-.ask label{position:absolute;left:-9999px}
+.ask label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ask textarea,.ask input[type=text]{width:100%;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:400 13px/1.5 var(--font);padding:9px 12px;margin:0;min-width:0}
 .ask textarea{grid-column:1/-1;min-height:64px;resize:vertical}
 .ask textarea:focus,.ask input:focus{border-color:var(--rose);outline:0}
-.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .ask button[type=submit]{padding:0 22px;border:0;border-radius:99px;background:var(--g);color:#fff;font:600 13px var(--font);cursor:pointer}
 .st{grid-column:1/-1;margin:0;font-size:11.5px;color:var(--muted)}.st:empty{display:none}.st.err{color:#c0264f}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -268,7 +267,6 @@ footer svg{width:26px;height:26px;display:block;margin:0 auto 6px}
   <section class="ask" id="duvidas"><h2>Tire sua dúvida</h2><p class="lead">Escreva sua dúvida: a Floral Limpeza recebe e a conversa abre no WhatsApp.</p>
     <form id="askf" novalidate><label for="aq">Sua pergunta ou dúvida</label><textarea id="aq" name="mensagem" maxlength="1000" required placeholder="Ex.: Quanto custa a limpeza pós-obra do meu apartamento?"></textarea>
     <label for="an">Seu nome (opcional)</label><input type="text" id="an" name="nome" maxlength="80" autocomplete="name" placeholder="Como posso te chamar?">
-    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit">Enviar</button><p class="st" id="ast" role="status" aria-live="polite"></p></form></section>
 
   <section class="agenda" id="agenda"><h2>Agenda</h2><p class="lead">Atendimento <b>por agendamento, em qualquer data</b>. Escolha o dia e combine os detalhes no WhatsApp.</p>
@@ -421,7 +419,6 @@ draw(now.getFullYear(),now.getMonth());
 var f=document.getElementById('askf'),q=document.getElementById('aq'),n=document.getElementById('an'),st=document.getElementById('ast');
 f.addEventListener('submit',function(e){e.preventDefault();
  var msg=q.value.trim(),nome=n.value.trim();
- if(f.elements._honey.value)return;
  if(msg.length<3){st.className='st err';st.textContent='Escreva sua pergunta antes de enviar.';q.focus();return;}
  var txt=TAG+(nome?'Oi, sou '+nome+'. ':'Oi! ')+msg;
  var u='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
